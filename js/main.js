@@ -365,13 +365,25 @@
     }, { passive: true });
   }
 
-  /* ---------- BARRA FIJA MÓVIL: aparece tras el hero ---------- */
+  /* ---------- BARRA FIJA MÓVIL: aparece tras el hero y se oculta sobre el formulario ---------- */
   var mcta = document.querySelector(".mobile-cta");
   if (mcta) {
-    if (hero && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        mcta.classList.toggle("show", !entries[0].isIntersecting);
-      }, { threshold: 0.15 }).observe(hero);
+    var contactSec = document.getElementById("contacto");
+    if ((hero || contactSec) && "IntersectionObserver" in window) {
+      var heroIn = !!hero, contactIn = false;
+      var syncBar = function () { mcta.classList.toggle("show", !heroIn && !contactIn); };
+      if (hero) {
+        new IntersectionObserver(function (entries) {
+          heroIn = entries[0].isIntersecting;
+          syncBar();
+        }, { threshold: 0.15 }).observe(hero);
+      }
+      if (contactSec) {
+        new IntersectionObserver(function (entries) {
+          contactIn = entries[0].isIntersecting;
+          syncBar();
+        }, { rootMargin: "0px 0px -35% 0px" }).observe(contactSec);
+      }
     } else {
       mcta.classList.add("show");
     }

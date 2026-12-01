@@ -1349,3 +1349,52 @@ html.lb-open { overflow: hidden; }
 /* ---------- Emblema completo en la cabecera ---------- */
 .brand .brand-logo { width: 64px; height: 64px; flex: none; border-radius: 0; box-shadow: none; object-fit: contain; }
 @media (max-width: 560px) { .brand .brand-logo { width: 52px; height: 52px; } }
+
+
+/* ============================================================
+   AJUSTES MÓVIL 2026-12 · contraste, zonas de toque, letra y hero compacto
+   ============================================================ */
+
+/* ---------- Contraste ---------- */
+/* El botón primario de la cabecera heredaba el color claro de ".nav a" (contraste 1,5:1) */
+.nav a.btn-primary, .nav a.btn-primary:hover { color: var(--bg); }
+/* Barra fija móvil: texto oscuro sobre el verde de WhatsApp (el blanco daba 2:1) */
+.mobile-cta-wa { color: #06210f; font-weight: 700; }
+
+/* ---------- Zonas de toque ---------- */
+@media (max-width: 960px) {
+  .nav-toggle { display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-right: -10px; }
+}
+.testi-dots { gap: 12px; }
+.testi-dot { position: relative; }
+.testi-dot::after { content: ""; position: absolute; top: -16px; bottom: -16px; left: -6px; right: -6px; }
+.hero-scroll { padding: 16px 22px; }
+.footer-links { gap: 4px 14px; }
+.footer-links a { display: inline-block; padding: 10px 6px; }
+.footer-legal { gap: 0 12px; }
+.footer-legal a { display: inline-block; padding: 12px 6px; }
+.qf-check input { width: 24px; height: 24px; margin-top: 0; }
+
+/* ---------- Letra: mínimo 14 px en móvil ---------- */
+@media (max-width: 768px) {
+  .section-eyebrow { font-size: .875rem; letter-spacing: .14em; }
+  .hero-badge { font-size: .875rem; }
+  .sobre-tags li, .stat-label, .marca h3, .contact-row .label, .cta-medida-note, .calc-note,
+  .qf-avail, .testi-slide figcaption span, .video-card-label, .footer-legal a { font-size: .875rem; }
+  .qf-field label { font-size: .9rem; }
+  .footer-copy { font-size: .875rem !important; }
+}
+
+/* ---------- Hero ---------- */
+/* Respaldo para iOS anterior a 15.4, que no entiende svh: sin él el hero se encogía al contenido */
+.hero { min-height: 100vh; min-height: 100svh; }
+/* Móviles bajos (iPhone SE y similares): el contenido compacto cabe sin salirse ni solaparse con el indicador */
+@media (max-width: 768px) and (max-height: 700px) {
+  .hero-content { padding: 20px 20px 24px; }
+  .hero-badge { margin-bottom: 14px; padding: 6px 14px; letter-spacing: .08em; }
+  .hero-title { font-size: clamp(2.1rem, 10vw, 2.6rem); margin-bottom: 10px; }
+  .hero-sub { margin-bottom: 22px; font-size: 1rem; }
+  .hero-actions { gap: 10px; }
+  .hero-actions .btn { padding: 12px 24px; }
+  .hero-scroll { display: none; }
+}
