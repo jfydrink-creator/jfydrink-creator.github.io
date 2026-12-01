@@ -1437,3 +1437,17 @@ html.lb-open { overflow: hidden; }
   /* sin animación de aparición: la tarjeta que asoma por el lado debe verse ya */
   .packs-track .pack.reveal { opacity: 1; transform: none; }
 }
+
+
+/* ============================================================
+   GALERÍA 2026-12 · fundido al cargar, primera foto destacada en móvil y contador en el visor
+   ============================================================ */
+/* Cada foto aparece con un fundido sobre un fondo del color de la propia foto (en vez de una caja vacía) */
+.gal-item { background: var(--ph, var(--bg-card)); }
+.gal-item img { transition: opacity .6s ease, transform .6s ease; }
+.gal-item img.is-loading { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .gal-item img { transition: none; } }
+/* Móvil y tabletas (2 columnas): la primera foto, la barra, ocupa todo el ancho */
+@media (max-width: 900px) { .gal-item:first-child { column-span: all; } }
+/* Contador «3 / 13» en el visor ampliado */
+.lb-count { position: absolute; top: 26px; left: 20px; z-index: 2; color: var(--text-dim); font-size: .9rem; letter-spacing: .08em; }

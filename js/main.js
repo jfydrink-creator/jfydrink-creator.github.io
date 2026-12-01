@@ -296,6 +296,16 @@
 
   /* ---------- GALERÍA: ampliar fotos (teclado, gestos, flechas) ---------- */
   var gal = document.querySelector("[data-lightbox]");
+  /* Galería: cada foto aparece con un fundido sobre un color de fondo parecido, en lugar de una caja vacía */
+  if (gal) {
+    [].forEach.call(gal.querySelectorAll("img"), function (im) {
+      if (im.complete && im.naturalWidth > 0) return;
+      im.classList.add("is-loading");
+      var done = function () { im.classList.remove("is-loading"); };
+      im.addEventListener("load", done);
+      im.addEventListener("error", done);
+    });
+  }
   var testDlg = document.createElement("dialog");
   if (gal && typeof testDlg.showModal === "function") {
     var links = [].slice.call(gal.querySelectorAll("a"));
@@ -305,16 +315,18 @@
     dlg.innerHTML =
       '<button type="button" class="lb-btn lb-close" aria-label="' + T.ui.lbClose + '">×</button>' +
       '<button type="button" class="lb-btn lb-prev" aria-label="' + T.ui.lbPrev + '">‹</button>' +
+      '<div class="lb-count" aria-live="polite"></div>' +
       '<figure><img alt=""><figcaption></figcaption></figure>' +
       '<button type="button" class="lb-btn lb-next" aria-label="' + T.ui.lbNext + '">›</button>';
     document.body.appendChild(dlg);
-    var lbImg = dlg.querySelector("img"), lbCap = dlg.querySelector("figcaption"), cur = 0;
+    var lbImg = dlg.querySelector("img"), lbCap = dlg.querySelector("figcaption"), lbCount = dlg.querySelector(".lb-count"), cur = 0;
     var show = function (i) {
       cur = (i + links.length) % links.length;
       var a = links[cur], th = a.querySelector("img");
       lbImg.src = a.getAttribute("href");
       lbImg.alt = th ? th.alt : "";
       lbCap.textContent = th ? th.alt : "";
+      lbCount.textContent = (cur + 1) + " / " + links.length;
       [1, -1].forEach(function (d) { (new Image()).src = links[(cur + d + links.length) % links.length].getAttribute("href"); });
     };
     links.forEach(function (a, i) {
