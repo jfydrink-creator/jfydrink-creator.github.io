@@ -1451,3 +1451,67 @@ html.lb-open { overflow: hidden; }
 @media (max-width: 900px) { .gal-item:first-child { column-span: all; } }
 /* Contador «3 / 13» en el visor ampliado */
 .lb-count { position: absolute; top: 26px; left: 20px; z-index: 2; color: var(--text-dim); font-size: .9rem; letter-spacing: .08em; }
+
+
+/* ============================================================
+   RITMO VISUAL 2026-12 · fotos en servicios, momentos y marcas, ornamento del logo y lema compacto
+   ============================================================ */
+
+/* ---------- Ornamento de olivo (del logo) como entrada de sección ---------- */
+.orn { display: flex; align-items: center; gap: 16px; margin: 0 0 24px; max-width: 460px; }
+.orn img { width: 112px; height: auto; flex: none; }
+.orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(230,192,104,.5), transparent); }
+.section-title { font-weight: 600; }
+@media (min-width: 901px) { .section { padding-top: 96px; padding-bottom: 96px; } }
+
+/* ---------- Servicios: tarjetas con foto ---------- */
+.servicios-grid { gap: 14px; }
+.servicio {
+  position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  aspect-ratio: 4 / 5; padding: 18px 16px; background: var(--bg-card);
+}
+.servicio > img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s ease; }
+.servicio::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(10,9,8,.18) 0%, rgba(10,9,8,.12) 34%, rgba(10,9,8,.9) 100%);
+}
+.servicio:hover > img { transform: scale(1.05); }
+.servicio-num { position: absolute; top: 14px; left: 16px; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+.servicio h3 { margin: 0 0 4px; text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+.servicio p { color: rgba(245,241,232,.9); font-size: .9rem; text-shadow: 0 1px 10px rgba(0,0,0,.7); }
+@media (min-width: 620.02px) and (max-width: 1000px) { .servicio:last-child { grid-column: span 2; aspect-ratio: auto; } }
+@media (max-width: 620px) { .servicio { padding: 14px 13px; } .servicio:last-child { aspect-ratio: 16 / 10; padding: 18px 16px; } }
+
+/* ---------- Marcas: banner de foto ---------- */
+.marcas-foto { margin: 34px 0 0; aspect-ratio: 3 / 1; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); }
+.marcas-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 86% 50%; }
+@media (max-width: 560px) { .marcas-foto { aspect-ratio: 16 / 9; } }
+@media (min-width: 901px) { .marcas-foto { aspect-ratio: 7 / 2; } .marcas-foto img { object-position: 86% 26%; } }
+
+/* ---------- Lema: más compacto, con la camiseta real ---------- */
+.slogan-photo img { object-position: 44% 50%; }
+@media (max-width: 900px) { .slogan-photo { max-width: none; aspect-ratio: 16 / 10; } .slogan-grid { gap: 28px; } }
+
+/* ---------- Momentos: losetas con foto ---------- */
+.momentos-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; border-top: 0; }
+.momentos-list li { border-bottom: 0; }
+.momentos-list a, .momentos-list a:hover, .momentos-list a:focus-visible {
+  position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  aspect-ratio: 4 / 5; padding: 16px 14px; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card);
+}
+.momentos-list a > img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s ease; }
+.momentos-list a::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(10,9,8,.12) 0%, rgba(10,9,8,.1) 38%, rgba(10,9,8,.9) 100%);
+}
+.momentos-list a:hover > img, .momentos-list a:focus-visible > img { transform: scale(1.05); }
+.momentos-list a:hover { border-color: var(--gold); }
+.momentos-list .momento-num { position: absolute; top: 12px; left: 14px; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+.momentos-list .momento-name { flex: none; font-size: clamp(1.08rem, 4.4vw, 1.35rem); line-height: 1.15; text-shadow: 0 2px 14px rgba(0,0,0,.7); color: var(--text); }
+.momentos-list .momento-go {
+  position: absolute; top: 9px; right: 11px; width: 32px; height: 32px; display: grid; place-items: center; font-size: 1.05rem;
+  border: 1px solid rgba(230,192,104,.6); border-radius: 50%; background: rgba(10,9,8,.5);
+}
+@media (min-width: 560.02px) and (max-width: 900px) {
+  .momentos-list a, .momentos-list a:hover, .momentos-list a:focus-visible { aspect-ratio: 1 / 1; }
+}
