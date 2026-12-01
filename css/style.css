@@ -1398,3 +1398,42 @@ html.lb-open { overflow: hidden; }
   .hero-actions .btn { padding: 12px 24px; }
   .hero-scroll { display: none; }
 }
+
+
+/* ============================================================
+   PACKS 2026-12 · fila que se desliza con el dedo (ya no se mueve con el scroll vertical)
+   ============================================================ */
+/* Se retiran la perspectiva 3D, el cursor de arrastre y el desplazamiento por transform */
+.packs-viewport { perspective: none; cursor: auto; padding: 40px 0 0; }
+.packs-track { width: auto; transform: none; transform-style: flat; will-change: auto; padding-bottom: 44px; }
+.packs-progress { margin-top: 0; }
+
+/* 700 px o más: sin desplazamiento; las tarjetas se reparten (2 + 1) o van en una sola fila */
+@media (min-width: 700px) {
+  .packs-track { flex-wrap: wrap; justify-content: center; }
+}
+@media (min-width: 1000px) {
+  .packs-track { flex-wrap: nowrap; }
+  .pack { width: 300px; }
+}
+@media (min-width: 1160px) { .pack { width: 340px; } }
+
+/* Móvil: se desliza de lado y cada tarjeta se centra al soltar; la siguiente asoma un poco.
+   Es el complemento exacto de «desde 700 px» para que no quede hueco con anchos fraccionarios. */
+@media not all and (min-width: 700px) {
+  .packs-track {
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-left: max(24px, calc((100% - min(300px, 84vw)) / 2));
+    padding-right: max(24px, calc((100% - min(300px, 84vw)) / 2));
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .packs-track::-webkit-scrollbar { display: none; }
+  .pack { width: min(300px, 84vw); scroll-snap-align: center; scroll-snap-stop: always; }
+  /* sin animación de aparición: la tarjeta que asoma por el lado debe verse ya */
+  .packs-track .pack.reveal { opacity: 1; transform: none; }
+}

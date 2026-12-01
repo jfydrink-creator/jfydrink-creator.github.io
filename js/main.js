@@ -49,43 +49,21 @@
   /* ---------- HERO ---------- */
   var hero = document.getElementById("inicio");
 
-  /* ---------- SCROLL HORIZONTAL PACKS (sticky-style, scroll vertical) ---------- */
+  /* ---------- PACKS: en móvil se deslizan de lado con el dedo; la barra muestra cuánto se ha visto ---------- */
   var viewport = document.querySelector("[data-hscroll]");
   if (viewport) {
     var track = viewport.querySelector(".packs-track");
     var bar = viewport.querySelector(".packs-progress span");
-    var max = 0;
-
-    var resizePacks = function () {
-      max = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      /* si todas las tarjetas caben, no hay nada que desplazar: se oculta la barra de progreso */
-      if (bar && bar.parentNode) bar.parentNode.hidden = max <= 0;
-    };
-    resizePacks();
-    window.addEventListener("resize", resizePacks);
-
-    /* Si hay muy poco desborde, no aplicamos desplazamiento y mostramos todo */
     var updatePacks = function () {
-      var rect = viewport.getBoundingClientRect();
-      var vh = window.innerHeight || 800;
-      var sy = window.scrollY;
-      var start = rect.top + sy - vh * 0.95;
-      var end = rect.bottom + sy - vh * 0.5;
-      var p = (end - start > 0) ? (sy - start) / (end - start) : 0;
-      p = Math.max(0, Math.min(1, p));
-      track.style.transform = "translateX(" + (-max * p) + "px)";
-      if (bar) bar.style.width = (p * 100) + "%";
+      var max = track.scrollWidth - track.clientWidth;
+      /* si todas las tarjetas caben, no hay nada que deslizar: se oculta la barra de progreso */
+      if (bar && bar.parentNode) bar.parentNode.hidden = max <= 1;
+      if (bar && max > 1) bar.style.width = ((track.scrollLeft + track.clientWidth) / track.scrollWidth * 100) + "%";
     };
-
-    window.addEventListener("scroll", function () { updatePacks(); }, { passive: true });
+    track.addEventListener("scroll", updatePacks, { passive: true });
+    window.addEventListener("resize", updatePacks);
+    window.addEventListener("load", updatePacks);
     updatePacks();
-    window.addEventListener("load", function () { setTimeout(updatePacks, 80); });
-    /* Recalcula tras cargar imágenes para tamaño fiable */
-    if (window.requestAnimationFrame) {
-      var rOnce = true;
-      var afterPaint = function () { updatePacks(); if (rOnce) { rOnce = false; window.removeEventListener("resize", afterPaint); } };
-      window.addEventListener("resize", afterPaint);
-    }
   }
 
   /* ---------- TESTIMONIOS: varias tarjetas a la vez en escritorio, una en móvil ---------- */
